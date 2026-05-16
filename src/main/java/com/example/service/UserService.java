@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import com.example.model.dto.UserDto;
 import com.example.model.entity.User;
 import com.example.repository.UserRepository;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -36,6 +37,8 @@ public class UserService {
         user.setTelegramChatId(request.getTelegramChatId());
         return userRepository.save(user);
     }
+
+    @PreAuthorize("hasRole('ADMIN')")
     public void deleteUser(Long id) {
         User user = userRepository.findById(id).orElseThrow();
         userRepository.delete(user);
